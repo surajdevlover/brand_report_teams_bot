@@ -1,0 +1,158 @@
+database:
+  schema: brand_infringement_schema
+  table: v2_backend_output_table
+
+report:
+  output_directory: output
+  excel_filename: brand_daily_report.xlsx
+
+customers:
+  - Angel One
+  - Motilal Oswal
+  - Kotak Neo
+  - HDFC Bank
+  - ICICI Bank
+  - Axis Bank
+  - RBL Bank
+  - Bajaj Finserv
+  - PayU Finance
+  - ITC Cigratte
+  - Hem Securities
+  - Mahindra Finance
+  - prodiscover
+
+defaults:
+  date_column: inserted_date
+
+  date_range:
+    type: rolling_months
+    value: 1
+
+  filters:
+    flag: "1"
+
+reports:
+
+  - key: customer_category_monthly
+    enabled: true
+    name: Customer Category Monthly
+    dimensions:
+      - customer
+      - category
+    date_granularity: month
+    pivot:
+      index:
+        - customer
+        - category
+      columns:
+        - report_period
+      value: total_cases
+
+  - key: customer_channel_monthly
+    enabled: true
+    name: Customer Channel Monthly
+    dimensions:
+      - customer
+      - channel_name
+    date_granularity: month
+    pivot:
+      index:
+        - customer
+        - channel_name
+      columns:
+        - report_period
+      value: total_cases
+
+  - key: customer_sub_channel_monthly
+    enabled: true
+    name: Customer Sub Channel Monthly
+    dimensions:
+      - customer
+      - sub_channel_name
+    date_granularity: month
+    pivot:
+      index:
+        - customer
+        - sub_channel_name
+      columns:
+        - report_period
+      value: total_cases
+
+  - key: manual_vs_automated_monthly
+    enabled: true
+    name: Manual vs Automated Monthly
+    dimensions:
+      - customer
+      - process_type
+    date_granularity: month
+    process_type:
+      enabled: true
+    pivot:
+      index:
+        - customer
+        - process_type
+      columns:
+        - report_period
+      value: total_cases
+
+  - key: daily_process_count
+    enabled: true
+    name: Daily Process Count
+    dimensions:
+      - customer
+      - process_type
+    date_granularity: day
+    process_type:
+      enabled: true
+    pivot:
+      index:
+        - customer
+        - process_type
+      columns:
+        - report_period
+      value: total_cases
+
+  - key: daily_process_percentage
+    enabled: true
+    name: Daily Process Percentage
+    dimensions:
+      - customer
+      - process_type
+    date_granularity: day
+
+    process_type:
+      enabled: true
+
+    filters:
+      flag: "1"
+      approved_status: "1"
+
+    percentage: true
+
+    pivot:
+      index:
+        - customer
+        - process_type
+      columns:
+        - report_period
+      value: percentage
+
+  - key: automated_category_monthly
+    enabled: true
+    name: Automated Category Monthly
+    dimensions:
+      - customer
+      - category
+    date_granularity: month
+
+    process_type:
+      enabled: true
+      value: Automated
+
+    pivot:
+      index:
+        - customer
+        - category
+      columns:
+        - report_period
+      value: total_cases

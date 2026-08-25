@@ -1,0 +1,9 @@
+pandas
+psycopg2-binary
+PyYAML
+openpyxl
+requests
+msal
+python-dotenv
+dateutil
+python-dateutil

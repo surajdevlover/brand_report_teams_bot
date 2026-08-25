@@ -1,0 +1,12 @@
+.env
+output/
+__pycache__/
+*.pyc
+
+logs/*
+!logs/.gitkeep
+
+reports/*
+!reports/.gitkeep
+
+.msal_token_cache.bin
